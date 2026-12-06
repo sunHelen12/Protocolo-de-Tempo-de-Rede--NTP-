@@ -1,10 +1,9 @@
 import json
 import socket
 import time
-import argparse
-import ipaddress
 from datetime import datetime
 
+HOST_SERVIDOR = "127.0.0.1"
 PORTA_SERVIDOR = 12300
 TEMPO_LIMITE = 2.0
 
@@ -14,21 +13,13 @@ def formatar(horario):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "ip_servidor",
-        type=ipaddress.IPv4Address,
-        help="Endereço IPv4",
-    )
-    args = parser.parse_args()
-
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as cliente:
         cliente.settimeout(TEMPO_LIMITE)
 
         t1 = time.time()
         solicitacao = json.dumps({"t1": t1}).encode("utf-8")
-        cliente.sendto(solicitacao, (str(args.ip_servidor), PORTA_SERVIDOR))
-        
+        cliente.sendto(solicitacao, (HOST_SERVIDOR, PORTA_SERVIDOR))
+
         try:
             dados, _ = cliente.recvfrom(4096)
             t4 = time.time()
